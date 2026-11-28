@@ -1,0 +1,44 @@
+---
+import ServiceCard from "./ServiceCard.astro";
+import ProjectCard from "./ProjectCard.astro";
+import { archivedServices, archivedProjects } from "../data/services";
+
+const total = archivedServices.length + archivedProjects.length;
+---
+
+<section id="archived" class="mb-14">
+  <details class="group/archived">
+    <summary class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+      <h2 class="font-headline text-2xl font-bold tracking-tight flex items-center gap-3 text-on-surface-variant">
+        <span
+          class="material-symbols-outlined text-xl transition-transform duration-200 group-open/archived:rotate-90"
+          aria-hidden="true"
+        >chevron_right</span>
+        Archived Services &amp; Projects
+      </h2>
+      <div class="h-[1px] flex-grow mx-8 bg-surface-variant/40"></div>
+      <span class="font-label text-[0.6875rem] uppercase tracking-widest text-on-surface-variant">
+        Decommissioned · {total}
+      </span>
+    </summary>
+
+    <div class="mt-10 space-y-10">
+      <div>
+        <h3 class="font-label text-[0.6875rem] uppercase tracking-widest text-on-surface-variant mb-6">
+          Services
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {archivedServices.map((service) => <ServiceCard service={service} />)}
+        </div>
+      </div>
+      <div>
+        <h3 class="font-label text-[0.6875rem] uppercase tracking-widest text-on-surface-variant mb-6">
+          Projects
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {archivedProjects.map((project) => <ProjectCard project={project} />)}
+        </div>
+      </div>
+    </div>
+  </details>
+</section>

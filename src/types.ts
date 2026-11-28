@@ -3,7 +3,7 @@ export interface Service {
   url?: string;
   description: string;
   icon: string;
-  status: "online" | "limited" | "offline";
+  status: "online" | "limited" | "offline" | "archived";
   span?: "row-span-2";
 }
 
@@ -12,4 +12,5 @@ export interface Project {
   url: string;
   description: string;
   icon: string;
+  archived?: boolean;
 }

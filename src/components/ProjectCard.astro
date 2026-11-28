@@ -6,10 +6,14 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const isArchived = Boolean(project.archived);
 ---
 
 <a
-  class="group glass-card p-6 rounded-xl border border-outline-variant/15 hover:bg-surface-bright transition-all duration-300 flex flex-col"
+  class:list={[
+    "group glass-card p-6 rounded-xl border border-outline-variant/15 hover:bg-surface-bright transition-all duration-300 flex flex-col",
+    isArchived && "opacity-60",
+  ]}
   href={project.url}
   target="_blank"
   rel="noopener noreferrer"
@@ -18,7 +22,14 @@ const { project } = Astro.props;
     <div class="p-2.5 bg-surface-container-high rounded-md">
       <span class="material-symbols-outlined text-tertiary text-xl">{project.icon}</span>
     </div>
-    <span class="material-symbols-outlined text-on-surface-variant/30 text-base">open_in_new</span>
+    {isArchived ? (
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
+        <span class="font-label text-[0.6rem] uppercase text-zinc-500">archived</span>
+      </div>
+    ) : (
+      <span class="material-symbols-outlined text-on-surface-variant/30 text-base">open_in_new</span>
+    )}
   </div>
   <h3 class="font-headline text-lg font-bold mb-2 group-hover:text-tertiary transition-colors">
     {project.name}

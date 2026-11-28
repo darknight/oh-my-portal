@@ -12,9 +12,11 @@ const statusColor = {
   online: { dot: "bg-emerald-500", text: "text-emerald-500" },
   limited: { dot: "bg-amber-500", text: "text-amber-500" },
   offline: { dot: "bg-red-500", text: "text-red-500" },
+  archived: { dot: "bg-zinc-500", text: "text-zinc-500" },
 }[service.status];
 
-const isLinked = !isPrivate && Boolean(service.url);
+const isArchived = service.status === "archived";
+const isLinked = !isPrivate && !isArchived && Boolean(service.url);
 const CardTag = isLinked ? "a" : "article";
 const linkAttrs = isLinked && service.url
   ? {
@@ -30,6 +32,7 @@ const linkAttrs = isLinked && service.url
     "glass-card p-6 rounded-xl border border-outline-variant/15 transition-all duration-300 flex flex-col justify-between",
     isLinked && "group hover:bg-surface-bright",
     !isLinked && "cursor-default",
+    isArchived && "opacity-60",
     service.span,
   ]}
   {...linkAttrs}
