@@ -89,6 +89,13 @@ export const projects: Project[] = [
 
 export const archivedProjects: Project[] = [
   {
+    name: "dot-claude-gui",
+    url: "https://github.com/darknight/dot-claude-gui",
+    description: "All-in-one GUI for managing your .claude configuration.",
+    icon: "tune",
+    archived: true,
+  },
+  {
     name: "cc-deck",
     url: "https://github.com/darknight/cc-deck",
     description: "Claude Code plugin marketplace for developer productivity.",
